@@ -1,5 +1,7 @@
 # HeapWise
+
 Find out why your .NET pod was OOMKilled, and what memory settings to use instead.
+
 > **Status:** early development. There is nothing to install yet.
 
 ## The problem
@@ -20,7 +22,7 @@ The first release is planned as a read-only `kubectl` plugin that will:
 - recommend memory requests, limits and GC settings, with a reason and confidence level for each
 - produce a patch for you to review and apply
 
-- ## Roadmap
+## Roadmap
 
 1. Reproduce .NET memory problems in a lab
 2. Build the command-line tool (`kubectl heapwise`)
