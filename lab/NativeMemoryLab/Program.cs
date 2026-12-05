@@ -12,5 +12,20 @@ app.MapGet("/memory", () =>
         WorkingSetMB = Environment.WorkingSet / 1024 / 1024
     };
 });
+app.MapGet("/threads/{count:int}", (int count) =>
+{
+    for (var i = 0; i < count; i++)
+    {
+        var thread = new Thread(() => Thread.Sleep(Timeout.Infinite));
+        thread.IsBackground = true;
+        thread.Start();
+    }
+
+    return new
+    {
+        Created = count,
+        TotalThreads = Process.GetCurrentProcess().Threads.Count
+    };
+});
 
 app.Run();
