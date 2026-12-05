@@ -17,4 +17,5 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
-      - run: dotnet build lab/NativeMemoryLab
+      - run: dotnet build
+      - run: dotnet test --no-build
