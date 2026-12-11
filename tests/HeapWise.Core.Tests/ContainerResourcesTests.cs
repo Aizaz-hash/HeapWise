@@ -1,5 +1,4 @@
 ﻿using HeapWise.Core.Model;
-using Xunit;
 
 namespace HeapWise.Core.Tests.Model;
 
