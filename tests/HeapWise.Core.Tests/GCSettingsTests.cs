@@ -7,7 +7,7 @@ public class GcSettingsTests
     [Fact]
     public void FromEnvironment_NothingSet_ReturnsNulls()
     {
-        var settings = GcSettings.FromEnvironment(new Dictionary<string, string>());
+        var settings = GCSettings.FromEnvironment(new Dictionary<string, string>());
 
         Assert.Null(settings.Mode);
         Assert.Null(settings.HeapHardLimitBytes);
@@ -21,7 +21,7 @@ public class GcSettingsTests
     {
         var environment = new Dictionary<string, string> { ["DOTNET_gcServer"] = value };
 
-        Assert.Equal(expected, GcSettings.FromEnvironment(environment).Mode);
+        Assert.Equal(expected, GCSettings.FromEnvironment(environment).Mode);
     }
 
     [Theory]
@@ -32,6 +32,6 @@ public class GcSettingsTests
     {
         var environment = new Dictionary<string, string> { ["DOTNET_GCHeapHardLimit"] = value };
 
-        Assert.Equal(expected, GcSettings.FromEnvironment(environment).HeapHardLimitBytes);
+        Assert.Equal(expected, GCSettings.FromEnvironment(environment).HeapHardLimitBytes);
     }
 }

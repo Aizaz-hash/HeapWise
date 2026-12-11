@@ -2,9 +2,9 @@
 
 namespace HeapWise.Core.Model;
 
-public sealed record GcSettings(GcMode? Mode, long? HeapHardLimitBytes)
+public sealed record GCSettings(GcMode? Mode, long? HeapHardLimitBytes)
 {
-    public static GcSettings FromEnvironment(IReadOnlyDictionary<string, string> environment)
+    public static GCSettings FromEnvironment(IReadOnlyDictionary<string, string> environment)
     {
         GcMode? mode = null;
         if (environment.TryGetValue("DOTNET_gcServer", out var server))
@@ -21,7 +21,7 @@ public sealed record GcSettings(GcMode? Mode, long? HeapHardLimitBytes)
         if (environment.TryGetValue("DOTNET_GCHeapHardLimit", out var limit))
             hardLimit = ParseHex(limit);
 
-        return new GcSettings(mode, hardLimit);
+        return new GCSettings(mode, hardLimit);
     }
 
     private static long? ParseHex(string value)
